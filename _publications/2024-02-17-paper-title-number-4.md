@@ -1,4 +1,5 @@
 ---
+published: false  # template sample
 title: "Paper Title Number 4"
 collection: publications
 category: conferences

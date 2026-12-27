@@ -1,0 +1,319 @@
+/* One continuous shot: the dusk photograph opens the page, its dark tree line
+   becomes the page background, and the text below is set like end credits,
+   with labels to the left of a shared axis and entries to the right.
+
+   Images in /images/film-*.{webp,png} already carry the film grade and grain. */
+
+@font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/files/marcellus-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Spectral"; font-weight: 400; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.1/files/spectral-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Spectral"; font-weight: 400; font-style: italic; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.1/files/spectral-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Spectral"; font-weight: 600; font-display: swap; src: url("https://cdn.jsdelivr.net/npm/@fontsource/spectral@5.3.1/files/spectral-latin-600-normal.woff2") format("woff2"); }
+
+/* Brush face for the Chinese name. Only the three subsets it needs: 诗, 杨, 巧. */
+@font-face { font-family: "Ma Shan Zheng"; font-display: swap; unicode-range: U+8BD7; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ma-shan-zheng@5.3.2/files/ma-shan-zheng-112-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Ma Shan Zheng"; font-display: swap; unicode-range: U+6768; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ma-shan-zheng@5.3.2/files/ma-shan-zheng-113-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Ma Shan Zheng"; font-display: swap; unicode-range: U+5DE7; src: url("https://cdn.jsdelivr.net/npm/@fontsource/ma-shan-zheng@5.3.2/files/ma-shan-zheng-114-400-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+
+  --night: #0a1218;      /* foot of the photograph */
+  --night-raised: #131e26;
+  --screen: #efe5d2;     /* projected white */
+  --cloud: #a7aeb6;
+  --dusk: #f0bd70;       /* lit sky */
+  --rule: #2c3a44;
+
+  --display: Marcellus, "Palatino Linotype", Palatino, Georgia, serif;
+  --text: Spectral, Georgia, "Songti SC", "Noto Serif SC", SimSun, serif;
+  --brush: "Ma Shan Zheng", "Kaiti SC", STKaiti, KaiTi, serif;
+
+  --gap: clamp(1.25rem, 3.4vw, 3.5rem);
+}
+
+/* Every size below is in rem, so the whole page grows with the window. */
+html {
+  font-size: clamp(18px, 16px + .72vw, 36px);
+  background: var(--night);
+  -webkit-text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  position: relative;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--screen);
+  font-family: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--dusk);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--dusk); outline-offset: 4px; }
+
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* The axis shared by the navigation, the title and every section */
+
+.page-grid {
+  display: grid;
+  grid-template-columns: 4fr 9fr;
+  column-gap: var(--gap);
+  width: min(95vw, 92rem);
+  margin-inline: auto;
+}
+
+/* Film grain, always below the text. Real grain is fine in the shadows and shows
+   most in lit areas, so the page gets a faint layer and the photograph a second one. */
+
+.grain,
+.shot::after {
+  content: "";
+  position: fixed;
+  inset: -200px;
+  z-index: 1;
+  pointer-events: none;
+  background: url("../../images/film-grain.png") 0 0 / 160px;
+  opacity: .26;
+  animation: grain .9s steps(1) infinite;
+}
+.shot::after { position: absolute; opacity: .42; }
+
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  12%  { transform: translate(-71px, 43px); }
+  25%  { transform: translate(58px, -92px); }
+  37%  { transform: translate(-124px, -37px); }
+  50%  { transform: translate(96px, 118px); }
+  62%  { transform: translate(-33px, -141px); }
+  75%  { transform: translate(137px, 22px); }
+  87%  { transform: translate(-88px, 101px); }
+}
+
+/* Opening shot */
+
+.opening {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 46vh;
+}
+.is-home .opening { min-height: min(100vh, 74vw); }
+
+.shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 52%, transparent 99%);
+  mask-image: linear-gradient(#000 52%, transparent 99%);
+}
+
+.shot__frame {
+  position: absolute;
+  inset: -6px;
+  background: url("../../images/film-boya-tower.webp") 50% 36% / cover;
+  animation: weave 6s ease-in-out infinite;
+}
+.is-home .shot__frame { background-position: 38% 62%; }
+
+/* The slight wander of film in the projector gate */
+@keyframes weave {
+  0%, 100% { transform: translate(0, 0); }
+  17% { transform: translate(1.2px, -.8px); }
+  34% { transform: translate(-.6px, 1.6px); }
+  52% { transform: translate(-1.6px, -.4px); }
+  71% { transform: translate(.8px, 1.2px); }
+  86% { transform: translate(1.4px, -1.4px); }
+}
+
+.is-home .shot { animation: fade-up 2.2s ease-out backwards; }
+.is-home .title-card { animation: fade-up 1.6s 1s ease-out backwards; }
+@keyframes fade-up { from { opacity: 0; } }
+
+/* Navigation sits in the black bar above the picture */
+
+.nav-bar { position: relative; z-index: 2; background: #000; }
+
+.site-nav { align-items: baseline; padding: .8rem 0 .7rem; }
+
+.site-nav ul {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem clamp(1.4rem, 3.4vw, 2.6rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: .2rem 0 .45rem;
+  color: var(--screen);
+  font-family: var(--display);
+  font-size: min(1.45rem, 2.65vw);
+  text-decoration: none;
+}
+.site-nav__name { justify-self: start; }
+
+.site-nav li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--dusk);
+  transform: translateX(-101%);
+  transition: transform .35s cubic-bezier(.19, 1, .22, 1);
+}
+.site-nav li a:hover::after,
+.site-nav li a:focus-visible::after,
+.site-nav li a[aria-current]::after { transform: none; }
+
+/* Title card. The warm fringe is halation, as on titles printed to film. */
+
+.title-card {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding: 5rem 0 2.6rem;
+}
+.is-home .title-card { padding-bottom: 14vh; }
+
+.title-card h1 {
+  grid-column: 2;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  text-shadow:
+    0 0 .04em rgba(255, 196, 130, .55),
+    0 0 .22em rgba(255, 112, 52, .38),
+    0 .02em .9em rgba(6, 12, 17, .75);
+}
+
+.title-card__zh {
+  display: block;
+  margin-left: -.05em;
+  font-family: var(--brush);
+  font-size: clamp(5.2rem, 17vw, 14rem);
+  line-height: .95;
+}
+
+.title-card__en { display: block; margin-top: .35em; }
+
+/* Credits */
+
+main { position: relative; z-index: 2; padding: 1.5rem 0 3rem; }
+
+.credit { align-items: baseline; margin-bottom: 4.2rem; font-size: 1.15rem; }
+
+.credit > h2,
+.credit__label {
+  color: var(--cloud);
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1.35;
+  text-align: right;
+}
+.credit--solo > * { grid-column: 2; }
+
+.credit ul,
+.credit ol { margin: 0; padding: 0; list-style: none; }
+.credit li + li { margin-top: .7rem; }
+.credit > div > p:first-child { margin-top: 0; }
+.credit > div > p:last-child { margin-bottom: 0; }
+.credit p { max-width: 44em; }
+
+/* Research interests are set as cast names */
+.credit--names li { font-family: var(--display); font-size: 1.9rem; line-height: 1.25; }
+.credit--names li + li { margin-top: .35rem; }
+
+.credit > .credit__title { color: inherit; font-size: 1.6rem; line-height: 1.25; text-align: left; }
+
+/* Portrait and contact details */
+
+.profile { align-items: center; margin-bottom: 5.5rem; }
+.profile img { display: block; width: 100%; }
+.profile p { margin: 0 0 1.4rem; font-size: 1.15rem; }
+.profile p:last-child { margin-bottom: 0; }
+.profile__role { font-family: var(--display); font-size: 1.9rem !important; line-height: 1.25; }
+
+/* Posts and other running text */
+
+.prose { min-width: 0; max-width: 52rem; font-size: 1.12rem; line-height: 1.7; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 { margin: 2.6rem 0 .9rem; font-size: 1.75rem; }
+.prose h3 { margin: 2rem 0 .7rem; font-size: 1.35rem; }
+.prose h4 { margin: 1.6rem 0 .5rem; font-size: 1.1rem; }
+.prose ul { padding-left: 1.3em; list-style: disc; }
+.prose ol { padding-left: 1.5em; list-style: decimal; }
+.prose li + li { margin-top: .35rem; }
+.prose li.task-list-item { list-style: none; margin-left: -1.3em; }
+.prose hr { width: 4rem; margin: 2.6rem 0; border: 0; border-top: 1px solid var(--cloud); }
+.prose strong { font-weight: 600; }
+
+.prose blockquote { margin: 1.6rem 0; padding-left: 1.2rem; border-left: 2px solid var(--dusk); color: var(--cloud); }
+
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose th,
+.prose td { padding: .5rem 1.6rem .5rem 0; border-bottom: 1px solid var(--rule); text-align: left; }
+.prose th { color: var(--cloud); font-weight: 400; }
+
+.prose pre { overflow-x: auto; padding: 1rem 1.2rem; background: var(--night-raised); font-size: .85rem; line-height: 1.55; }
+.prose code { font-family: Menlo, Consolas, monospace; font-size: .88em; }
+.prose pre code { font-size: 1em; }
+
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3rem; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Below this width the menu needs the full row to stay on one line */
+@media (max-width: 1200px) {
+  .site-nav { grid-template-columns: 1fr; }
+  .site-nav ul { grid-column: 1; justify-content: space-between; gap: .2rem .5rem; }
+  .site-nav a { font-size: min(1.45rem, 4.3vw); }
+}
+
+@media (max-width: 720px) {
+  .credit { grid-template-columns: 1fr; }
+  .credit--solo > * { grid-column: 1; }
+  body:not(.is-home) .title-card { grid-template-columns: 1fr; }
+  body:not(.is-home) .title-card h1 { grid-column: 1; }
+  .is-home .opening { min-height: 78vh; }
+  .is-home .shot__frame { background-position: 12% 60%; }
+
+  .credit { margin-bottom: 3rem; row-gap: .7rem; }
+  .credit > h2,
+  .credit__label { text-align: left; }
+}
+
+@media (max-width: 520px) {
+  .page-grid { width: 91vw; }
+  .profile { grid-template-columns: 1fr; row-gap: 1.6rem; }
+
+  /* Raise the tower so the name sits below it, in the trees */
+  .is-home .shot__frame { background-size: auto 125%; background-position: 8% 100%; }
+  .is-home .title-card { grid-template-columns: 1fr; padding-bottom: 1.6rem; }
+  .is-home .title-card h1 { grid-column: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain, .shot, .shot::after, .shot__frame, .title-card { animation: none !important; }
+  .site-nav li a::after { transition: none; }
+}

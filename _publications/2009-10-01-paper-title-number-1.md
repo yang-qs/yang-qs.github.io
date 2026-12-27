@@ -1,4 +1,5 @@
 ---
+published: false  # template sample
 title: "Paper Title Number 1"
 collection: publications
 category: manuscripts

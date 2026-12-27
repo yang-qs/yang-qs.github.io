@@ -1,4 +1,5 @@
 ---
+published: false  # template sample
 title: "Teaching experience 2"
 collection: teaching
 type: "Workshop"

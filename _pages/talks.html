@@ -1,31 +1,35 @@
 ---
-layout: archive
+layout: default
 title: "Talks & Teaching"
 permalink: /talks/
-author_profile: false
 redirect_from:
   - /teaching/
-header:
-  cinematic_image: hero-boya-tower.jpg
-  cinematic_banner: true
 ---
 
-{% include base_path %}
+<section class="page-grid credit">
+  <h2>Talks</h2>
+  {% if site.talks.size == 0 %}
+    <p>Talks will be listed here.</p>
+  {% else %}
+    <ul>
+      {% assign talks = site.talks | sort: "date" | reverse %}
+      {% for talk in talks %}
+        <li><a href="{{ talk.url }}">{{ talk.title }}</a><br>{{ talk.venue }}, {{ talk.location }}, {{ talk.date | date: "%B %Y" }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
 
-{% if site.talkmap_link == true %}
-  <p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-{% endif %}
-
-<h2>Talks</h2>
-
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
-{% endfor %}
-
-<div class="editorial-rule"></div>
-
-<h2>Teaching</h2>
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+<section class="page-grid credit">
+  <h2>Teaching</h2>
+  {% if site.teaching.size == 0 %}
+    <p>Teaching will be listed here.</p>
+  {% else %}
+    <ul>
+      {% assign courses = site.teaching | sort: "date" | reverse %}
+      {% for course in courses %}
+        <li><a href="{{ course.url }}">{{ course.title }}</a><br>{{ course.type }}, {{ course.venue }}, {{ course.date | date: "%Y" }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>

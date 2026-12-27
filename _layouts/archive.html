@@ -2,24 +2,8 @@
 layout: default
 ---
 
-{% if page.header.overlay_color or page.header.overlay_image or page.header.image or page.header.cinematic_image %}
-  {% include page__hero.html %}
-{% endif %}
-
-{% if page.url != "/" and site.breadcrumbs %}
-  {% unless paginator %}
-    {% include breadcrumbs.html %}
-  {% endunless %}
-{% endif %}
-
-{% include main-classes.html %}
-<div id="main" role="main"{% if main_classes != "" %} class="{{ main_classes }}"{% endif %}>
-  {% include sidebar.html %}
-
-  <div class="archive">
-    {% unless page.header.overlay_color or page.header.overlay_image %}
-      <h1 class="page__title">{{ page.title }}</h1>
-    {% endunless %}
+<div class="page-grid credit credit--solo">
+  <div class="prose">
     {{ content }}
   </div>
 </div>

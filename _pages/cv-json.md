@@ -1,4 +1,5 @@
 ---
+published: false  # template sample
 layout: archive
 title: "CV"
 permalink: /cv-json/

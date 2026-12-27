@@ -1,39 +1,35 @@
 ---
-layout: archive
-title: "Research"
+layout: default
+title: "Publications"
 permalink: /publications/
-author_profile: false
-header:
-  cinematic_image: hero-boya-tower.jpg
-  cinematic_banner: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
+{% comment %}
+  Add a paper as a file in _publications/. Fields used here:
+  title, category (see publication_category in _config.yml), date, venue,
+  and optionally authors, paperurl, slidesurl.
+{% endcomment %}
+
+{% if site.publications.size == 0 %}
+  <div class="page-grid credit credit--solo"><p>Publications will be listed here.</p></div>
 {% endif %}
 
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+{% capture me %}<u>{{ site.author.name }}</u>{% endcapture %}
+{% for category in site.publication_category %}
+  {% assign papers = site.publications | where: "category", category[0] | sort: "date" | reverse %}
+  {% if papers.size > 0 %}
+    <section class="page-grid credit">
+      <h2>{{ category[1].title }}</h2>
+      <ul>
+        {% for paper in papers %}
+          <li>
+            {% if paper.authors %}{{ paper.authors | replace: site.author.name, me }}:{% endif %}
+            <a href="{{ paper.paperurl | default: paper.url }}">{{ paper.title }}</a>.
+            <i>{{ paper.venue }}</i>, {{ paper.date | date: "%Y" }}.
+            {% if paper.slidesurl %}(<a href="{{ paper.slidesurl }}">slides</a>){% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endfor %}
