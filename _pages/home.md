@@ -12,7 +12,7 @@ redirect_from:
 <section class="page-grid profile">
   <img src="{{ '/images/film-portrait.webp' | relative_url }}" alt="Qiaoshi Yang" width="990" height="1180">
   <div>
-    <p class="profile__role">Ph.D. Candidate</p>
+    <p class="profile__role">Ph.D. Student</p>
     <p>
       <a href="https://www.amcs.upenn.edu/">Applied Mathematics and Computational Science</a><br>
       <a href="https://www.upenn.edu/">University of Pennsylvania</a>
@@ -46,7 +46,7 @@ redirect_from:
 <section class="page-grid credit">
   <h2>Education</h2>
   <ul>
-    <li>Ph.D. candidate in <a href="https://www.amcs.upenn.edu/">Applied Mathematics and Computational Science</a><br>
+    <li>Ph.D. student in <a href="https://www.amcs.upenn.edu/">Applied Mathematics and Computational Science</a><br>
       <a href="https://www.upenn.edu/">University of Pennsylvania</a></li>
     <li>B.A. in Finance (Data Science minor), 2025<br>
       <a href="https://www.gsm.pku.edu.cn/">Guanghua School of Management</a>, <a href="https://www.pku.edu.cn/">Peking University</a></li>

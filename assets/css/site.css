@@ -31,9 +31,11 @@
   --gap: clamp(1.25rem, 3.4vw, 3.5rem);
 }
 
-/* Every size below is in rem, so the whole page grows with the window. */
+/* Every size below is in rem. The base grows quickly from phone to tablet width,
+   then slowly, so text stays a comfortable size on a wide screen. */
 html {
-  font-size: clamp(18px, 16px + .72vw, 36px);
+  font-size: clamp(16px, 13.8px + .65vw, 16.2px + .26vw);
+  scroll-padding-top: 5rem;
   background: var(--night);
   -webkit-text-size-adjust: 100%;
 }
@@ -43,7 +45,6 @@ html {
 body {
   position: relative;
   margin: 0;
-  overflow-x: hidden;
   color: var(--screen);
   font-family: var(--text);
   font-size: 1rem;
@@ -113,7 +114,7 @@ h1, h2, h3, h4 {
   flex-direction: column;
   min-height: 46vh;
 }
-.is-home .opening { min-height: min(100vh, 74vw); }
+.is-home .opening { min-height: min(100vh - 4rem, 70vw); }
 
 .shot {
   position: absolute;
@@ -126,7 +127,7 @@ h1, h2, h3, h4 {
 .shot__frame {
   position: absolute;
   inset: -6px;
-  background: url("../../images/film-boya-tower.webp") 50% 36% / cover;
+  background: url("../../images/film-boya-tower.webp") 50% 47% / cover;
   animation: weave 6s ease-in-out infinite;
 }
 .is-home .shot__frame { background-position: 38% 62%; }
@@ -145,11 +146,17 @@ h1, h2, h3, h4 {
 .is-home .title-card { animation: fade-up 1.6s 1s ease-out backwards; }
 @keyframes fade-up { from { opacity: 0; } }
 
-/* Navigation sits in the black bar above the picture */
+/* Navigation stays in a black bar at the top of the window */
 
-.nav-bar { position: relative; z-index: 2; background: #000; }
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #000;
+  box-shadow: 0 1px 0 rgba(239, 229, 210, .09);
+}
 
-.site-nav { align-items: baseline; padding: .8rem 0 .7rem; }
+.site-nav { align-items: baseline; padding: .6rem 0 .5rem; }
 
 .site-nav ul {
   grid-column: 2;
@@ -168,7 +175,7 @@ h1, h2, h3, h4 {
   padding: .2rem 0 .45rem;
   color: var(--screen);
   font-family: var(--display);
-  font-size: min(1.45rem, 2.65vw);
+  font-size: 1.25rem;
   text-decoration: none;
 }
 .site-nav__name { justify-self: start; }
@@ -200,7 +207,7 @@ h1, h2, h3, h4 {
 
 .title-card h1 {
   grid-column: 2;
-  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-size: clamp(2rem, 4vw, 3.4rem);
   text-shadow:
     0 0 .04em rgba(255, 196, 130, .55),
     0 0 .22em rgba(255, 112, 52, .38),
@@ -211,11 +218,14 @@ h1, h2, h3, h4 {
   display: block;
   margin-left: -.05em;
   font-family: var(--brush);
-  font-size: clamp(5.2rem, 17vw, 14rem);
+  font-size: clamp(5.2rem, 14.5vw, 17rem);
   line-height: .95;
 }
 
 .title-card__en { display: block; margin-top: .35em; }
+
+/* The name leaves the bar on narrower windows and sits above the page title */
+.title-card__owner { display: none; margin: 0 0 .3rem; font-family: var(--display); font-size: 1.15rem; }
 
 /* Credits */
 
@@ -238,10 +248,10 @@ main { position: relative; z-index: 2; padding: 1.5rem 0 3rem; }
 .credit li + li { margin-top: .7rem; }
 .credit > div > p:first-child { margin-top: 0; }
 .credit > div > p:last-child { margin-bottom: 0; }
-.credit p { max-width: 44em; }
+.credit p { max-width: 42em; }
 
 /* Research interests are set as cast names */
-.credit--names li { font-family: var(--display); font-size: 1.9rem; line-height: 1.25; }
+.credit--names li { font-family: var(--display); font-size: 1.7rem; line-height: 1.25; }
 .credit--names li + li { margin-top: .35rem; }
 
 .credit > .credit__title { color: inherit; font-size: 1.6rem; line-height: 1.25; text-align: left; }
@@ -252,11 +262,11 @@ main { position: relative; z-index: 2; padding: 1.5rem 0 3rem; }
 .profile img { display: block; width: 100%; }
 .profile p { margin: 0 0 1.4rem; font-size: 1.15rem; }
 .profile p:last-child { margin-bottom: 0; }
-.profile__role { font-family: var(--display); font-size: 1.9rem !important; line-height: 1.25; }
+.profile__role { font-family: var(--display); font-size: 1.7rem !important; line-height: 1.25; }
 
 /* Posts and other running text */
 
-.prose { min-width: 0; max-width: 52rem; font-size: 1.12rem; line-height: 1.7; }
+.prose { min-width: 0; max-width: 48rem; font-size: 1.12rem; line-height: 1.7; }
 .prose > :first-child { margin-top: 0; }
 .prose h2 { margin: 2.6rem 0 .9rem; font-size: 1.75rem; }
 .prose h3 { margin: 2rem 0 .7rem; font-size: 1.35rem; }
@@ -283,18 +293,20 @@ main { position: relative; z-index: 2; padding: 1.5rem 0 3rem; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* Below this width the menu needs the full row to stay on one line */
-@media (max-width: 1200px) {
+/* Below this width the menu takes the full row and stays on one line */
+@media (max-width: 1000px) {
   .site-nav { grid-template-columns: 1fr; }
+  .site-nav__name { display: none !important; }
+  .title-card__owner { display: block; grid-column: 2; }
   .site-nav ul { grid-column: 1; justify-content: space-between; gap: .2rem .5rem; }
-  .site-nav a { font-size: min(1.45rem, 4.3vw); }
+  .site-nav a { font-size: min(1.25rem, 4.2vw); }
 }
 
 @media (max-width: 720px) {
   .credit { grid-template-columns: 1fr; }
   .credit--solo > * { grid-column: 1; }
   body:not(.is-home) .title-card { grid-template-columns: 1fr; }
-  body:not(.is-home) .title-card h1 { grid-column: 1; }
+  body:not(.is-home) .title-card > * { grid-column: 1; }
   .is-home .opening { min-height: 78vh; }
   .is-home .shot__frame { background-position: 12% 60%; }
 
