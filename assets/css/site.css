@@ -218,11 +218,11 @@ h1, h2, h3, h4 {
   display: block;
   margin-left: -.05em;
   font-family: var(--brush);
-  font-size: clamp(5.2rem, 14.5vw, 17rem);
+  font-size: clamp(4.2rem, 10.5vw, 12rem);
   line-height: .95;
 }
 
-.title-card__en { display: block; margin-top: .35em; }
+.title-card__en { display: block; margin-top: .4em; font-size: clamp(1.6rem, 2.7vw, 2.5rem); }
 
 /* The name leaves the bar on narrower windows and sits above the page title */
 .title-card__owner { display: none; margin: 0 0 .3rem; font-family: var(--display); font-size: 1.15rem; }
