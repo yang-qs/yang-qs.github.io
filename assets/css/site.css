@@ -250,10 +250,6 @@ main { position: relative; z-index: 2; padding: 1.5rem 0 3rem; }
 .credit > div > p:last-child { margin-bottom: 0; }
 .credit p { max-width: 42em; }
 
-/* Research interests are set as cast names */
-.credit--names li { font-family: var(--display); font-size: 1.7rem; line-height: 1.25; }
-.credit--names li + li { margin-top: .35rem; }
-
 .credit > .credit__title { color: inherit; font-size: 1.6rem; line-height: 1.25; text-align: left; }
 
 /* Portrait and contact details */

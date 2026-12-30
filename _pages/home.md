@@ -33,7 +33,7 @@ redirect_from:
   </ul>
 </section>
 
-<section class="page-grid credit credit--names">
+<section class="page-grid credit">
   <h2>Research Interests</h2>
   <ul>
     <li>Network Analysis</li>
